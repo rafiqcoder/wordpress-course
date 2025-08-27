@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CSS Box Model Interactive Demo</title>
+        <style>
+            body {
+                font-family: 'Arial', sans-serif;
+                margin: 0;
+                padding: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+            }
+
+            .demo-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                border-radius: 20px;
+                padding: 30px;
+                color: white;
+            }
+
+            .demo-section {
+                margin-bottom: 40px;
+                padding: 20px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 15px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .demo-title {
+                color: #fff;
+                margin-bottom: 20px;
+                font-size: 1.5rem;
+                font-weight: bold;
+            }
+
+            /* Box Model Visualization */
+            .box-model-demo {
+                display: flex;
+                gap: 30px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .box-example {
+                position: relative;
+                width: 200px;
+                height: 150px;
+                background: #4facfe;
+                margin: 30px;
+                padding: 20px;
+                border: 5px solid #00f2fe;
+                border-radius: 10px;
+                color: white;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+            }
+
+            .box-example::before {
+                content: 'MARGIN';
+                position: absolute;
+                top: -40px;
+                left: -40px;
+                right: -40px;
+                bottom: -40px;
+                border: 2px dashed rgba(255, 255, 255, 0.5);
+                border-radius: 15px;
+                display: flex;
+                align-items: flex-start;
+                justify-content: flex-start;
+                padding: 5px;
+                font-size: 12px;
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            /* Padding Demo */
+            .padding-demo {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .padding-box {
+                background: rgba(255, 107, 107, 0.8);
+                color: white;
+                text-align: center;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+            }
+
+            .padding-small {
+                padding: 5px;
+            }
+
+            .padding-medium {
+                padding: 15px;
+            }
+
+            .padding-large {
+                padding: 30px;
+            }
+
+            .padding-custom {
+                padding: 10px 25px 15px 5px;
+            }
+
+            .padding-box:hover {
+                transform: scale(1.05);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            }
+
+            /* Margin Demo */
+            .margin-demo {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .margin-box {
+                width: 150px;
+                height: 60px;
+                background: rgba(76, 175, 80, 0.8);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+            }
+
+            .margin-small {
+                margin: 5px;
+            }
+
+            .margin-medium {
+                margin: 15px;
+            }
+
+            .margin-large {
+                margin: 30px;
+            }
+
+            .margin-auto {
+                margin: 20px auto;
+            }
+
+            /* Display Demo */
+            .display-demo {
+                background: rgba(255, 255, 255, 0.1);
+                padding: 20px;
+                border-radius: 10px;
+            }
+
+            .display-example {
+                margin: 10px 0;
+                padding: 10px;
+                background: rgba(255, 193, 7, 0.8);
+                color: white;
+                border-radius: 5px;
+            }
+
+            .example-inline {
+                display: inline;
+            }
+
+            .example-block {
+                display: block;
+            }
+
+            .example-inline-block {
+                display: inline-block;
+                width: 120px;
+                text-align: center;
+            }
+
+            .flex-container {
+                display: flex;
+                gap: 10px;
+                margin: 10px 0;
+                flex-wrap: wrap;
+            }
+
+            .flex-item {
+                background: rgba(156, 39, 176, 0.8);
+                color: white;
+                padding: 10px;
+                border-radius: 5px;
+                flex: 1;
+                text-align: center;
+                min-width: 100px;
+            }
+
+            /* Position Demo */
+            .position-demo {
+                position: relative;
+                height: 300px;
+                background: rgba(255, 255, 255, 0.1);
+                border: 2px dashed rgba(255, 255, 255, 0.3);
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+            .position-box {
+                width: 80px;
+                height: 60px;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 5px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+
+            .pos-static {
+                background: #ff6b6b;
+                position: static;
+            }
+
+            .pos-relative {
+                background: #4ecdc4;
+                position: relative;
+                top: 20px;
+                left: 20px;
+            }
+
+            .pos-absolute {
+                background: #45b7d1;
+                position: absolute;
+                top: 50px;
+                right: 50px;
+            }
+
+            .pos-fixed {
+                background: #96ceb4;
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 1000;
+            }
+
+            /* Interactive Controls */
+            .controls {
+                margin: 20px 0;
+                display: flex;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .control-group {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .control-group label {
+                font-size: 14px;
+                color: rgba(255, 255, 255, 0.9);
+            }
+
+            .control-group input {
+                padding: 5px;
+                border: none;
+                border-radius: 5px;
+                background: rgba(255, 255, 255, 0.2);
+                color: white;
+            }
+
+            .control-group input::placeholder {
+                color: rgba(255, 255, 255, 0.6);
+            }
+
+            /* Interactive Box */
+            .interactive-box {
+                width: 200px;
+                height: 150px;
+                background: linear-gradient(45deg, #ff9a9e, #fecfef);
+                margin: 20px auto;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: bold;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+            .code-display {
+                background: rgba(0, 0, 0, 0.3);
+                padding: 15px;
+                border-radius: 8px;
+                font-family: 'Courier New', monospace;
+                color: #00ff00;
+                font-size: 14px;
+                margin: 10px 0;
+            }
+
+            @media (max-width: 768px) {
+                .box-model-demo {
+                    flex-direction: column;
+                    align-items: center;
+                }
+
+                .controls {
+                    flex-direction: column;
+                }
+
+                .padding-demo {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="demo-container">
+            <h1 style="text-align: center; margin-bottom: 30px; color: white;">
+                🎯 CSS Box Model & Layout Interactive Demo
+            </h1>
+
+            <!-- Box Model Visualization -->
+            <div class="demo-section">
+                <h2 class="demo-title">📦 Box Model Visualization</h2>
+                <div class="box-model-demo">
+                    <div class="box-example">
+                        CONTENT<br>
+                        <small>+PADDING<br>+BORDER</small>
+                    </div>
+                </div>
+                <div class="code-display">
+                    /* Box Model Components */
+                    .element {
+                    width: 200px; /* Content width */
+                    padding: 20px; /* Internal spacing */
+                    border: 5px solid; /* Border around element */
+                    margin: 30px; /* External spacing */
+                    }</div>
+            </div>
+
+            <!-- Padding Demo -->
+            <div class="demo-section">
+                <h2 class="demo-title">📏 Padding Examples</h2>
+                <div class="padding-demo">
+                    <div class="padding-box padding-small">
+                        Small Padding<br><small>5px</small>
+                    </div>
+                    <div class="padding-box padding-medium">
+                        Medium Padding<br><small>15px</small>
+                    </div>
+                    <div class="padding-box padding-large">
+                        Large Padding<br><small>30px</small>
+                    </div>
+                    <div class="padding-box padding-custom">
+                        Custom Padding<br><small>10px 25px 15px 5px</small>
+                    </div>
+                </div>
+                <div class="code-display">
+                    /* Padding Examples */
+                    .small { padding: 5px; }
+                    .medium { padding: 15px; }
+                    .large { padding: 30px; }
+                    .custom { padding: 10px 25px 15px 5px; } /* top right bottom left */</div>
+            </div>
+
+            <!-- Margin Demo -->
+            <div class="demo-section">
+                <h2 class="demo-title">📐 Margin Examples</h2>
+                <div class="margin-demo">
+                    <div class="margin-box margin-small">Small Margin (5px)</div>
+                    <div class="margin-box margin-medium">Medium Margin (15px)</div>
+                    <div class="margin-box margin-large">Large Margin (30px)</div>
+                    <div class="margin-box margin-auto">Auto Margin (Centered)</div>
+                </div>
+                <div class="code-display">
+                    /* Margin Examples */
+                    .small { margin: 5px; }
+                    .medium { margin: 15px; }
+                    .large { margin: 30px; }
+                    .centered { margin: 0 auto; } /* Centers the element */</div>
+            </div>
+
+            <!-- Display Demo -->
+            <div class="demo-section">
+                <h2 class="demo-title">📱 Display Properties</h2>
+
+                <h3 style="color: rgba(255, 255, 255, 0.9); margin: 15px 0 10px 0;">Inline vs Block vs Inline-Block:
+                </h3>
+                <div class="display-demo">
+                    <span class="display-example example-inline">Inline 1</span>
+                    <span class="display-example example-inline">Inline 2</span>
+                    <div class="display-example example-block">Block 1</div>
+                    <div class="display-example example-block">Block 2</div>
+                    <span class="display-example example-inline-block">Inline-Block 1</span>
+                    <span class="display-example example-inline-block">Inline-Block 2</span>
+                </div>
+
+                <h3 style="color: rgba(255, 255, 255, 0.9); margin: 15px 0 10px 0;">Flexbox Layout:</h3>
+                <div class="flex-container">
+                    <div class="flex-item">Flex Item 1</div>
+                    <div class="flex-item">Flex Item 2</div>
+                    <div class="flex-item">Flex Item 3</div>
+                </div>
+
+                <div class="code-display">
+                    /* Display Examples */
+                    .inline { display: inline; } /* Flows horizontally, no width/height */
+                    .block { display: block; } /* Full width, stacks vertically */
+                    .inline-block { display: inline-block; } /* Best of both worlds */
+                    .flex-container { display: flex; } /* Modern flexible layout */</div>
+            </div>
+
+            <!-- Position Demo -->
+            <div class="demo-section">
+                <h2 class="demo-title">📍 Position Properties</h2>
+                <div class="position-demo">
+                    <div class="position-box pos-static">STATIC</div>
+                    <div class="position-box pos-relative">RELATIVE</div>
+                    <div class="position-box pos-absolute">ABSOLUTE</div>
+                </div>
+                <div class="position-box pos-fixed">FIXED</div>
+                <div class="code-display">
+                    /* Position Examples */
+                    .static { position: static; } /* Default, normal flow */
+                    .relative {
+                    position: relative; /* Relative to normal position */
+                    top: 20px; left: 20px; /* Moves from original spot */
+                    }
+                    .absolute {
+                    position: absolute; /* Relative to positioned parent */
+                    top: 50px; right: 50px; /* Positioned precisely */
+                    }
+                    .fixed {
+                    position: fixed; /* Relative to viewport */
+                    bottom: 20px; right: 20px; /* Stays on scroll */
+                    }</div>
+            </div>
+
+            <!-- Interactive Playground -->
+            <div class="demo-section">
+                <h2 class="demo-title">🎮 Interactive Playground</h2>
+                <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: 20px;">
+                    Adjust the values below to see how they affect the box:
+                </p>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <label>Padding:</label>
+                        <input type="range" id="paddingSlider" min="0" max="50" value="20">
+                        <span id="paddingValue">20px</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Margin:</label>
+                        <input type="range" id="marginSlider" min="0" max="50" value="20">
+                        <span id="marginValue">20px</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Border Width:</label>
+                        <input type="range" id="borderSlider" min="0" max="20" value="5">
+                        <span id="borderValue">5px</span>
+                    </div>
+                </div>
+
+                <div class="interactive-box" id="interactiveBox">
+                    Interactive Box
+                </div>
+
+                <div class="code-display" id="liveCode">
+                    .interactive-box {
+                    padding: 20px;
+                    margin: 20px;
+                    border: 5px solid;
+                    }</div>
+            </div>
+
+            <!-- Teaching Notes -->
+            <div class="demo-section">
+                <h2 class="demo-title">📚 Key Teaching Points</h2>
+                <div style="color: rgba(255, 255, 255, 0.9); line-height: 1.6;">
+                    <h3>🎯 Box Model:</h3>
+                    <ul>
+                        <li><strong>Content:</strong> The actual content (text, images)</li>
+                        <li><strong>Padding:</strong> Space between content and border</li>
+                        <li><strong>Border:</strong> The border around the element</li>
+                        <li><strong>Margin:</strong> Space between border and other elements</li>
+                    </ul>
+
+                    <h3>🎯 Display Properties:</h3>
+                    <ul>
+                        <li><strong>Block:</strong> Takes full width, stacks vertically</li>
+                        <li><strong>Inline:</strong> Only takes needed width, flows horizontally</li>
+                        <li><strong>Inline-block:</strong> Can set width/height but flows horizontally</li>
+                        <li><strong>Flex:</strong> Modern layout for flexible arrangements</li>
+                    </ul>
+
+                    <h3>🎯 Position Properties:</h3>
+                    <ul>
+                        <li><strong>Static:</strong> Normal document flow (default)</li>
+                        <li><strong>Relative:</strong> Positioned relative to normal position</li>
+                        <li><strong>Absolute:</strong> Positioned relative to nearest positioned parent</li>
+                        <li><strong>Fixed:</strong> Positioned relative to viewport (stays on scroll)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Interactive controls
+            const paddingSlider = document.getElementById('paddingSlider');
+            const marginSlider = document.getElementById('marginSlider');
+            const borderSlider = document.getElementById('borderSlider');
+            const interactiveBox = document.getElementById('interactiveBox');
+            const liveCode = document.getElementById('liveCode');
+            const paddingValue = document.getElementById('paddingValue');
+            const marginValue = document.getElementById('marginValue');
+            const borderValue = document.getElementById('borderValue');
+
+            function updateBox() {
+                const padding = paddingSlider.value;
+                const margin = marginSlider.value;
+                const border = borderSlider.value;
+
+                // Update box styles
+                interactiveBox.style.padding = `${padding}px`;
+                interactiveBox.style.margin = `${margin}px auto`;
+                interactiveBox.style.borderWidth = `${border}px`;
+                interactiveBox.style.borderStyle = 'solid';
+                interactiveBox.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+
+                // Update display values
+                paddingValue.textContent = `${padding}px`;
+                marginValue.textContent = `${margin}px`;
+                borderValue.textContent = `${border}px`;
+
+                // Update live code
+                liveCode.innerHTML = `.interactive-box {
+    padding: ${padding}px;
+    margin: ${margin}px auto;
+    border: ${border}px solid rgba(255, 255, 255, 0.5);
+}`;
+            }
+
+            // Add event listeners
+            paddingSlider.addEventListener('input',updateBox);
+            marginSlider.addEventListener('input',updateBox);
+            borderSlider.addEventListener('input',updateBox);
+
+            // Initialize
+            updateBox();
+
+            // Add some fun interactions
+            interactiveBox.addEventListener('mouseenter',function () {
+                this.style.transform = 'scale(1.1) rotate(2deg)';
+            });
+
+            interactiveBox.addEventListener('mouseleave',function () {
+                this.style.transform = 'scale(1) rotate(0deg)';
+            });
+        </script>
+    </body>
+
+</html>
